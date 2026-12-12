@@ -14,7 +14,7 @@ The MVP is a single-user, provider-independent monitoring engine. SQLite is chos
 - Demo and real delivery modes cannot share a database accidentally.
 - API data is protected by Basic authentication; deployment must use a private transport or HTTPS.
 
-## Live SABİS integration (not implemented)
+## Live SABİS integration (read-only adapter implemented; live access unverified)
 
 Use only an authorized data source or an ordinary browser session on a private VM. A human must complete security checks when requested. Never use stealth tooling, challenge token reuse, CAPTCHA solvers or unauthorized access. A persistent profile is sensitive; keep it on private storage. The adapter should expose explicit authentication-required and partial-data errors. Do not enable production polling until a real login, OIDC callback, grade parse, repeat session check and valid snapshot are verified. Test notification and persistence with an isolated state store before using actual grades.
 

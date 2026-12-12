@@ -4,7 +4,7 @@
 
 GradePulse is a single-account monitoring platform built around a small, testable Python core. It detects grade changes, preserves an audit trail and reliably queues notifications, independently of a particular university portal.
 
-**Status: v0.1.0 — runnable synthetic demo.** Real SABİS authentication, live grade extraction, cloud deployment, and live Telegram delivery are not verified. No CAPTCHA solving or security-control bypass is included. The original `obs-takip` repository is separate and unchanged.
+**Status: v0.2.0-dev — runnable synthetic demo and opt-in SABİS read-only pilot.** Real SABİS authentication, live grade extraction, cloud deployment, and live Telegram delivery are not verified. No CAPTCHA solving or security-control bypass is included. The original `obs-takip` repository is separate and unchanged.
 
 ## Architecture
 
@@ -85,10 +85,11 @@ The engine atomically commits new grades and notification events in a transactio
 - [x] Transactional snapshot/outbox, retry and Telegram adapter
 - [x] Read-only REST API and authenticated dashboard
 - [x] Local tests and CI configuration
-- [ ] Verify CI in a separate GitHub repository
+- [x] Verify CI in a separate GitHub repository
 - [ ] Verify Docker image and deployment on a free or low-cost cloud VM
-- [ ] Authorized SABİS integration with ordinary browser login, human verification and session-expiry handling
+- [x] Implement read-only SABİS adapter and synthetic browser tests
+- [ ] Verify actual SABİS login and session reuse; enable monitoring only after acceptance
 - [ ] PostgreSQL migration, if a real multi-user requirement emerges
 - [ ] Observability and documented real end-to-end acceptance test
 
-See [design notes](docs/DESIGN.md) for boundaries and production acceptance criteria.
+See [SABİS pilot instructions](docs/SABIS_PILOT.md) and [design notes](docs/DESIGN.md) for boundaries and production acceptance criteria.

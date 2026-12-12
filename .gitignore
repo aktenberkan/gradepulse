@@ -9,3 +9,9 @@ __pycache__/
 data/
 build/
 dist/
+
+# Sensitive browser profile / auth state
+playwright/.auth/
+.sabis-profile/
+sabis-profile/
+auth.json
