@@ -1,0 +1,18 @@
+services:
+  api:
+    build: .
+    ports:
+      - '127.0.0.1:8000:8000'
+    environment:
+      GRADEPULSE_PASSWORD: ${GRADEPULSE_PASSWORD:?Set GRADEPULSE_PASSWORD in .env}
+    volumes:
+      - data:/app/data
+    restart: unless-stopped
+  worker:
+    build: .
+    command: ["sh", "-c", "test -f /app/data/demo.json || python -m gradepulse demo-init; exec python -m gradepulse worker --demo"]
+    volumes:
+      - data:/app/data
+    restart: unless-stopped
+volumes:
+  data:
